@@ -1,0 +1,22 @@
+title: Dimensionality Reduction
+summary: Dimensionality reduction describes each observation with fewer coordinates by selecting features or mapping them into a smaller representation.
+hook: "a **dimensionality reduction** can reconstruct points on a fitted line exactly while losing the perpendicular part of points off that line"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Preprocessing and visualization
+tags: [machine-learning]
+related: [curse-of-dimensionality, autoencoder, cross-validation]
+sources:
+  - title: scikit-learn User Guide, Feature selection
+    url: https://scikit-learn.org/stable/modules/feature_selection.html
+  - title: scikit-learn API reference, PCA
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html
+  - title: scikit-learn User Guide, Common pitfalls and recommended practices
+    url: https://scikit-learn.org/stable/common_pitfalls.html
+  - title: "van der Maaten and Hinton (2008), Visualizing Data using t-SNE, Journal of Machine Learning Research"
+    url: https://www.jmlr.org/papers/v9/vandermaaten08a.html
+  - title: scikit-learn User Guide, Manifold learning
+    url: https://scikit-learn.org/stable/modules/manifold.html
+  - title: scikit-learn API reference, TSNE
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html
