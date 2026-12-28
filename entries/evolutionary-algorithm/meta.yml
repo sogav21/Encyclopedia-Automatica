@@ -1,0 +1,13 @@
+title: Evolutionary Algorithm
+summary: An evolutionary algorithm searches by scoring a population of candidates, making variants and selecting which candidates survive.
+hook: "a worse child can lower the best score in an **evolutionary algorithm** if it replaces the previous best candidate"
+kind: concept
+infobox:
+  field: Optimization
+tags: [optimization]
+related: [genetic-algorithm, gradient-descent, adam-optimizer]
+sources:
+  - title: "Eiben and Smith, Introduction to Evolutionary Computing, chapter: What is an Evolutionary Algorithm?"
+    url: https://www2.cs.uh.edu/~ceick/ai/Eiben-Smith-Intro2EC.pdf
+  - title: "Holland (1992), Adaptation in Natural and Artificial Systems, MIT Press"
+    url: https://mitpress.mit.edu/9780262581110/adaptation-in-natural-and-artificial-systems/
