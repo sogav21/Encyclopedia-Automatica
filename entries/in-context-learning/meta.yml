@@ -1,0 +1,21 @@
+title: In-Context Learning
+summary: In-context learning is the ability of a model to use examples in its current input to guide answers without updating its learned weights.
+hook: "examples can change the label produced through **in-context learning** while the model’s weights stay fixed"
+kind: concept
+infobox:
+  field: Machine learning
+  key_results: Examples in the input can guide a new response while learned weights stay fixed
+  used_in: Few-shot prompting of language models
+tags: [language-models, machine-learning, prompting, inference]
+related: [large-language-model, backpropagation, overfitting]
+sources:
+  - title: "Brown et al. (2020), Language Models are Few-Shot Learners, NeurIPS 2020, arXiv:2005.14165"
+    url: https://arxiv.org/abs/2005.14165
+  - title: "Houlsby et al. (2019), Parameter-Efficient Transfer Learning for NLP, ICML 2019"
+    url: https://proceedings.mlr.press/v97/houlsby19a.html
+  - title: "Min et al. (2022), Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?, EMNLP 2022"
+    url: https://aclanthology.org/2022.emnlp-main.759/
+  - title: "Wei et al. (2023 preprint), Larger language models do in-context learning differently, arXiv:2303.03846"
+    url: https://arxiv.org/abs/2303.03846
+  - title: "Lu et al. (2022), Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity, ACL 2022"
+    url: https://aclanthology.org/2022.acl-long.556/
