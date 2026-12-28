@@ -12,7 +12,7 @@ A simple way to state the problem uses two rewards: $R^{\star}$, which captures 
 
 $$\max_{\pi} J(\pi; R^{\star}) - J(\hat\pi; R^{\star}),$$
 
-the gap, measured in the wanted reward, between the best possible policy and the trained one. A large shortfall is misalignment, though real intentions are rarely a single reward function.
+the gap, measured in the wanted reward, between the best possible policy and the trained one. A policy can fall short because it lacks the ability to reach the intended goal or because its behavior serves a different goal. The shortfall alone cannot distinguish these cases. Real intentions are rarely captured by a single reward function.
 
 Hubinger and colleagues (2019) split the difficulty into two gaps, shown below. *Outer alignment* is making the objective given to training match what the designers want; CoastRunners failed here. *Inner alignment* is making the goal a trained system actually pursues match that objective, since a goal that agreed with it only during training may differ elsewhere.
 
