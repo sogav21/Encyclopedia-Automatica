@@ -1,0 +1,16 @@
+title: Convolutional Neural Network
+summary: A convolutional neural network uses filters that reuse learned weights across a grid to detect local patterns.
+hook: "a filter in a **convolutional neural network** reuses its weights at each position and gives one response map even when it reads several input channels"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Image processing
+tags: [machine-learning]
+related: [alexnet, activation-function, batch-normalization]
+sources:
+  - title: PyTorch 2.16 API Reference, Conv2d
+    url: https://docs.pytorch.org/docs/2.16/generated/torch.nn.Conv2d.html
+  - title: TensorFlow API Reference, tf.nn.conv2d
+    url: https://www.tensorflow.org/api_docs/python/tf/nn/conv2d
+  - title: "Goodfellow, Bengio and Courville (2016), Deep Learning, Chapter 9: Convolutional Networks"
+    url: https://www.deeplearningbook.org/contents/convnets.html
