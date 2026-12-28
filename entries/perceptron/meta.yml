@@ -1,17 +1,29 @@
 title: Perceptron
 summary: The first learning machine with a neuron at its core. A perceptron draws a straight line between two classes and nudges that line every time it gets an example wrong.
-hook: "the first **perceptron** was a room-sized machine with a 20×20 grid of light sensors"
+hook: "the Mark I **perceptron** used a 20×20 grid of light sensors and motor-driven potentiometers to adjust its weights"
 kind: algorithm
 infobox:
   task: "Binary classification"
   introduced_by: "Frank Rosenblatt"
   year: 1958
-  guarantee: "Finds a separating line whenever one exists (perceptron convergence theorem)"
+  guarantee: "Finds a separator after finitely many mistakes on a finite, linearly separable set of examples presented repeatedly"
 tags: [neural-networks, classification, history, foundations]
 related: [artificial-neuron, multilayer-perceptron, linear-separability, xor-problem, gradient-descent]
 sources:
   - title: "Rosenblatt (1958), The perceptron: A probabilistic model for information storage and organization in the brain"
     url: https://doi.org/10.1037/h0042519
+  - title: "Block (1962), The Perceptron: A Model for Brain Functioning, Reviews of Modern Physics 34, 123–135, section 6"
+    url: https://intelligentmachinerycourse.com/wp-content/uploads/2018/09/block_perceptron_1962p.pdf
+  - title: "United Press International (July 8, 1958), New Navy Device Learns by Doing, The New York Times, p. 25"
+    url: https://papers.baulab.info/papers/also/NyTimes-1958.pdf
+  - title: "Cornell University CS 4/5780 (Spring 2023), The Perceptron"
+    url: https://courses.cis.cornell.edu/cs4780/2023sp/lectures/lecturenote03.html
+  - title: "Novikoff (1963), On Convergence Proofs for Perceptrons, Proceedings of the 1962 Symposium on Mathematical Theory of Automata"
+    url: https://cs.uwaterloo.ca/~y328yu/classics/novikoff.pdf
+  - title: "Minsky and Papert (1969), Perceptrons: An Introduction to Computational Geometry, MIT Press"
+    url: https://mitpress.mit.edu/9780262630221/perceptrons/
+  - title: "Rumelhart, Hinton and Williams (1986), Learning representations by back-propagating errors, Nature 323, 533–536"
+    url: https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf
 demo:
   title: Train a perceptron by hand
   description: Click to add orange points, shift-click (or switch the colour) to add teal ones, then press Train and watch the line move after each mistake.
