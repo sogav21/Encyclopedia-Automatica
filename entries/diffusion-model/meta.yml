@@ -1,0 +1,15 @@
+title: Diffusion Model
+summary: A generative model that learns to reverse gradual random corruption so it can turn a draw of noise into a sample resembling its data.
+hook: "a **diffusion model** learns a process that runs from noisy states toward plausible cleaner states"
+kind: concept
+infobox:
+  field: Machine learning
+  introduced_by: "Jascha Sohl-Dickstein and colleagues"
+  year: 2015
+tags: [machine-learning, generative-models, probability]
+related: [autoencoder, hidden-markov-model, gradient-descent]
+sources:
+  - title: "Sohl-Dickstein et al. (2015), Deep Unsupervised Learning using Nonequilibrium Thermodynamics, ICML"
+    url: https://proceedings.mlr.press/v37/sohl-dickstein15.html
+  - title: "Ho, Jain & Abbeel (2020), Denoising Diffusion Probabilistic Models, NeurIPS"
+    url: https://arxiv.org/pdf/2006.11239
