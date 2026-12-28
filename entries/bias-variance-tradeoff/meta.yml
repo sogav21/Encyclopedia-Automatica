@@ -1,0 +1,13 @@
+title: Bias-Variance Tradeoff
+summary: The bias-variance tradeoff concerns how changing a prediction rule can trade systematic error for sensitivity to the training sample.
+hook: "two prediction rules can have the same squared error despite different contributions from **bias and variance**"
+kind: concept
+infobox:
+  field: Statistical learning
+tags: [machine-learning]
+related: [overfitting, cross-validation, data-augmentation]
+sources:
+  - title: "Geman, Bienenstock and Doursat (1992), Neural Networks and the Bias/Variance Dilemma, Neural Computation"
+    url: https://www.dam.brown.edu/people/elie/papers/neural%20networks%20and%20the%20bias%20variance%20dilemma.pdf
+  - title: "Hastie, Tibshirani and Friedman (2009), The Elements of Statistical Learning, second edition, §7.3"
+    url: https://hastie.su.domains/ElemStatLearn/
