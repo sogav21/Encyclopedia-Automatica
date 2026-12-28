@@ -1,0 +1,15 @@
+title: Constitutional AI
+summary: An approach to adapting language models in which written principles guide both revisions used as examples and judgments between candidate responses.
+hook: "in **Constitutional AI**, written principles guide both revisions of individual drafts and comparisons between two answers"
+kind: concept
+infobox:
+  field: AI alignment
+  introduced_by: "Yuntao Bai and colleagues"
+  year: 2022
+tags: [ai-alignment, language-models, preference-learning]
+related: [ai-alignment, large-language-model, cross-entropy]
+sources:
+  - title: "Bai et al. (2022), Constitutional AI: Harmlessness from AI Feedback, arXiv"
+    url: https://arxiv.org/abs/2212.08073
+  - title: "Ouyang et al. (2022), Training language models to follow instructions with human feedback, NeurIPS"
+    url: https://proceedings.neurips.cc/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html
