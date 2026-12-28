@@ -1,0 +1,21 @@
+title: Regularization
+summary: Regularization changes how a model learns to reduce overfitting and help it predict well on examples it has not seen.
+hook: "with **regularization**, a model with higher training loss can win the comparison when its weights are smaller"
+kind: concept
+infobox:
+  field: Machine learning
+  key_results: Penalizing weights can change which model the training objective favors
+  used_in: Regression and neural network training
+tags: [machine-learning, training, overfitting, regression]
+related: [overfitting, cross-validation, data-augmentation]
+sources:
+  - title: "Goodfellow, Bengio and Courville (2016), Deep Learning, MIT Press, chapter 7: Regularization for Deep Learning"
+    url: https://www.deeplearningbook.org/contents/regularization.html
+  - title: "Tikhonov (1963), On the solution of ill-posed problems and the method of regularization, Doklady Akademii Nauk SSSR 151(3), 501–504"
+    url: https://www.mathnet.ru/eng/dan28329
+  - title: "Hoerl and Kennard (1970), Ridge Regression: Biased Estimation for Nonorthogonal Problems, Technometrics 12(1), 55–67"
+    url: https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf
+  - title: "Tibshirani (1996), Regression Shrinkage and Selection via the Lasso, Journal of the Royal Statistical Society, Series B 58(1), 267–288"
+    url: https://sites.stat.washington.edu/courses/stat527/s13/readings/j_royal_stat_soc_b1996.pdf
+  - title: "Srivastava et al. (2014), Dropout: A Simple Way to Prevent Neural Networks from Overfitting, Journal of Machine Learning Research 15, 1929–1958"
+    url: https://jmlr.org/papers/v15/srivastava14a.html
