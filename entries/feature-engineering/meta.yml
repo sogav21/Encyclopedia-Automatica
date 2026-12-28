@@ -1,0 +1,15 @@
+title: Feature Engineering
+summary: Feature engineering chooses and prepares the inputs a machine learning model uses to make predictions.
+hook: "a scaling step in **feature engineering** can change a held-out value by accidentally learning from the records reserved for evaluation"
+kind: concept
+infobox:
+  field: Machine learning
+tags: [machine-learning]
+related: [cross-validation, overfitting, data-augmentation]
+sources:
+  - title: scikit-learn User Guide, Common pitfalls and recommended practices
+    url: https://scikit-learn.org/stable/common_pitfalls.html
+  - title: scikit-learn API reference, StandardScaler
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html
+  - title: "Kaufman, Rosset and Perlich (2011), Leakage in Data Mining: Formulation, Detection, and Avoidance, ACM SIGKDD"
+    url: https://www.cs.umb.edu/~ding/history/470_670_fall_2011/papers/cs670_Tran_PreferredPaper_LeakingInDataMining.pdf
