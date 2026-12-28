@@ -6,7 +6,6 @@ const controls = document.getElementById('controls');
 const W = canvas.width, H = canvas.height;
 
 const BARRIER = 170, SCREEN = 560, HIST = 600;
-const CELL = 4;
 const s = { lambda: 18, d: 60, a: 6, which: false, single: false, t: 0, hits: new Array(H).fill(0), total: 0, firing: false };
 
 function slits() {
@@ -56,6 +55,8 @@ const dots = [];
 
 function draw() {
   const k = (2 * Math.PI) / s.lambda;
+  const cell = s.lambda < 16 ? 2 : 4;
+  const openings = slits();
   const img = ctx.createImageData(W, H);
   const put = (x, y, v) => {
     // v in [-1, 1] -> teal (crest) / cream / deep (trough)
@@ -66,20 +67,20 @@ function draw() {
     img.data[i + 2] = 80 + t * 160;
     img.data[i + 3] = 255;
   };
-  for (let y = 0; y < H; y += CELL) {
-    for (let x = 0; x < SCREEN; x += CELL) {
+  for (let y = 0; y < H; y += cell) {
+    for (let x = 0; x < SCREEN; x += cell) {
       let v;
       if (x < BARRIER) v = Math.cos(k * x - s.t);
       else {
         let sum = 0;
-        for (const sy of slits()) {
+        for (const sy of openings) {
           const r = Math.hypot(x - BARRIER, y - sy);
-          sum += Math.cos(k * r + k * BARRIER - s.t) / Math.sqrt(1 + r / 40);
+          const attenuation = 1 + r / 40;
+          sum += s.which ? 1 / attenuation : Math.cos(k * r + k * BARRIER - s.t) / Math.sqrt(attenuation);
         }
-        v = Math.max(-1, Math.min(1, s.single ? sum : sum * 0.7));
-        if (s.which) v *= 0.55;
+        v = s.which ? 2 * sum / openings.length - 1 : Math.max(-1, Math.min(1, s.single ? sum : sum * 0.7));
       }
-      for (let dy = 0; dy < CELL; dy++) for (let dx = 0; dx < CELL; dx++) put(x + dx, y + dy, v);
+      for (let dy = 0; dy < cell; dy++) for (let dx = 0; dx < cell; dx++) put(x + dx, y + dy, v);
     }
   }
   ctx.putImageData(img, 0, 0);
@@ -87,13 +88,13 @@ function draw() {
   // Barrier with slits
   ctx.fillStyle = '#1d1b17';
   let top = 0;
-  for (const sy of slits()) {
+  for (const sy of openings) {
     ctx.fillRect(BARRIER - 4, top, 8, sy - s.a / 2 - top);
     top = sy + s.a / 2;
   }
   ctx.fillRect(BARRIER - 4, top, 8, H - top);
   if (s.which) {
-    for (const sy of slits()) {
+    for (const sy of openings) {
       ctx.fillStyle = '#d4a72c';
       ctx.beginPath(); ctx.arc(BARRIER + 12, sy, 6, 0, Math.PI * 2); ctx.fill();
     }
@@ -121,7 +122,9 @@ function draw() {
   ctx.fillStyle = '#6b655a';
   ctx.textAlign = 'right';
   ctx.fillText('predicted', W - 6, 14);
-  ctx.fillText(`${s.total} hits`, W - 6, H - 8);
+  const hitText = `${s.total} hits`;
+  ctx.fillText(hitText, W - 6, H - 8);
+  if (hitsOut.textContent !== hitText) hitsOut.textContent = hitText;
   ctx.textAlign = 'left';
   ctx.font = '600 12px system-ui, sans-serif';
   const label = s.which ? 'Detectors at the slits: no interference' : s.single ? 'One slit: diffraction only' : 'Two slits: interference';
@@ -129,6 +132,7 @@ function draw() {
   ctx.fillRect(6, 6, ctx.measureText(label).width + 12, 20);
   ctx.fillStyle = '#1d1b17';
   ctx.fillText(label, 12, 20);
+  if (modeOut.value !== label) modeOut.value = label;
 }
 
 function el(tag, props = {}, ...kids) {
@@ -152,13 +156,20 @@ const fireBtn = el('button', { type: 'button', textContent: 'Fire particles' });
 fireBtn.addEventListener('click', () => { s.firing = !s.firing; fireBtn.textContent = s.firing ? 'Stop' : 'Fire particles'; });
 const clear = el('button', { type: 'button', textContent: 'Clear screen' });
 clear.addEventListener('click', () => { dots.length = 0; s.hits.fill(0); s.total = 0; });
+const modeOut = el('output');
+modeOut.setAttribute('aria-live', 'polite');
+const hitsOut = el('span', {}, '0 hits');
+const screenInfo = el('div', {}, modeOut, el('div', {}, 'Screen curve: predicted intensity. ', hitsOut));
+screenInfo.style.flexBasis = '100%';
+
 controls.append(
-  slider('Wavelength', 8, 32, s.lambda, 'lambda'),
-  slider('Slit spacing', 20, 140, s.d, 'd'),
+  slider('Wavelength (px)', 8, 32, s.lambda, 'lambda'),
+  slider('Slit spacing (px)', 20, 140, s.d, 'd'),
   toggle('One slit only', 'single'),
   toggle('Watch which slit', 'which'),
   fireBtn,
   clear,
+  screenInfo,
 );
 
 recompute();
