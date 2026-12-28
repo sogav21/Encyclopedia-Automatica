@@ -54,7 +54,7 @@ function tick() {
   }
 }
 
-function draw() {
+function draw(now) {
   ctx.fillStyle = '#fffdf8';
   ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = '#1d1b17';
@@ -96,10 +96,24 @@ function draw() {
   ctx.fillStyle = CA; ctx.fillText(`● A: ${a}`, CHART.x, CHART.y - 10);
   ctx.fillStyle = CB; ctx.fillText(`■ B: ${b}`, CHART.x + 80, CHART.y - 10);
   ctx.fillStyle = '#1d1b17';
-  ctx.fillText(`Q = [B]/[A] = ${a ? (b / a).toFixed(2) : '∞'}`, CHART.x, CHART.y + CHART.h + 22);
-  ctx.fillText(`K at ${Math.round(s.T)} K = ${K.toFixed(2)}`, CHART.x, CHART.y + CHART.h + 42);
+  const Q = a ? b / a : Infinity;
+  const qText = `Q = [B]/[A] = ${a ? Q.toFixed(2) : '∞'}`;
+  const kText = `K at ${Math.round(s.T)} K = ${K.toFixed(2)}`;
+  const equilibriumB = (a + b) * K / (1 + K);
+  const countTolerance = 2 * Math.sqrt(equilibriumB / (1 + K));
+  const status = Math.abs(b - equilibriumB) <= countTolerance
+    ? 'Near equilibrium (count fluctuations)'
+    : Q < K ? 'Q < K: tendency A → B' : 'Q > K: tendency B → A';
+  ctx.fillText(qText, CHART.x, CHART.y + CHART.h + 22);
+  ctx.fillText(kText, CHART.x, CHART.y + CHART.h + 42);
   ctx.fillStyle = '#6b655a';
-  ctx.fillText(a && Math.abs(b / a - K) / K < 0.15 ? 'At equilibrium (Q ≈ K)' : b / a < K ? 'Q < K: net reaction A → B' : 'Q > K: net reaction B → A', CHART.x, CHART.y + CHART.h + 62);
+  ctx.fillText(status, CHART.x, CHART.y + CHART.h + 62);
+
+  if (now - lastReadout >= 1000) {
+    const summary = `A: ${a}, B: ${b}. ${qText}. ${kText}. ${status}.`;
+    if (readout.value !== summary) readout.value = summary;
+    lastReadout = now;
+  }
 }
 
 function el(tag, props = {}, ...kids) {
@@ -116,6 +130,10 @@ const button = (label, fn) => {
 const temp = el('input', { type: 'range', min: '250', max: '450', step: '5', value: '300' });
 const tOut = el('output', { value: '300 K' });
 temp.addEventListener('input', () => { s.T = Number(temp.value); tOut.value = `${temp.value} K`; });
+const readout = el('output');
+readout.setAttribute('aria-live', 'polite');
+readout.style.flexBasis = '100%';
+
 controls.append(
   el('label', {}, 'Temperature ', temp, tOut),
   button('Add 60 A', () => add(60, 'A')),
@@ -124,12 +142,14 @@ controls.append(
     s.mols = s.mols.filter((m) => !(m.type === 'B' && n-- > 0));
   }),
   button('Reset', reset),
+  readout,
 );
 
 reset();
-function frame() {
+let lastReadout = -Infinity;
+function frame(now) {
   tick();
-  draw();
+  draw(now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
