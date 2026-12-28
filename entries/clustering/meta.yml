@@ -1,0 +1,16 @@
+title: Clustering
+summary: Clustering groups observations without example labels according to a chosen notion of what belongs together.
+hook: "changing the scale of one coordinate can reverse which of two groupings has the lower **clustering** score"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Exploratory data analysis
+tags: [machine-learning]
+related: [k-means, curse-of-dimensionality, autoencoder]
+sources:
+  - title: scikit-learn User Guide, Clustering
+    url: https://scikit-learn.org/stable/modules/clustering.html
+  - title: scikit-learn API Reference, DBSCAN
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html
+  - title: "Ester, Kriegel, Sander and Xu (1996), A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise, KDD"
+    url: https://cdn.aaai.org/KDD/1996/KDD96-037.pdf
