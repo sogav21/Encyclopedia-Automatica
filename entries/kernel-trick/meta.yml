@@ -1,0 +1,18 @@
+title: Kernel Trick
+summary: The kernel trick computes inner products in a feature space directly from pairs of original inputs.
+hook: "the **kernel trick** can compare examples in a much larger feature space without constructing the transformed coordinates"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Support vector classifiers and kernel PCA
+tags: [machine-learning]
+related: [perceptron, overfitting, curse-of-dimensionality]
+sources:
+  - title: "Boser, Guyon and Vapnik (1992), A Training Algorithm for Optimal Margin Classifiers, COLT"
+    url: https://web.engr.oregonstate.edu/~huanlian/teaching/ML/2018spring/extra/boser-1992.pdf
+  - title: "Schölkopf, Smola and Müller (1998), Nonlinear Component Analysis as a Kernel Eigenvalue Problem, Neural Computation"
+    url: https://alex.smola.org/papers/1998/SchSmoMul98.pdf
+  - title: "Schölkopf and Smola (2007), Learning with Kernels, Machine Learning Summer School lecture notes"
+    url: https://pure.mpg.de/pubman/item/item_3271020_1/component/file_3271021/MLSS-2007-Scholkopf.pdf?mode=download
+  - title: scikit-learn API reference, polynomial_kernel
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.polynomial_kernel.html
