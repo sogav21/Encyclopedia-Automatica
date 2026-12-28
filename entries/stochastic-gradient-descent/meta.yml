@@ -1,0 +1,21 @@
+title: Stochastic Gradient Descent
+summary: Stochastic gradient descent fits a model by estimating the gradient from a sample of training examples before each update.
+hook: "a single **stochastic gradient descent** update can use just one example even when the training set contains thousands"
+kind: algorithm
+infobox:
+  task: Minimize a training loss from example gradients
+  key_parameters: Batch size and learning rate
+  variants: Momentum, averaged SGD, and adaptive methods such as Adam
+tags: [optimization, machine-learning, neural-networks, training]
+related: [gradient-descent, backpropagation, adam-optimizer, artificial-neuron]
+sources:
+  - title: "Robbins and Monro (1951), A Stochastic Approximation Method, The Annals of Mathematical Statistics 22(3), 400–407"
+    url: https://doi.org/10.1214/aoms/1177729586
+  - title: "Bottou (2010), Large-Scale Machine Learning with Stochastic Gradient Descent, Proceedings of COMPSTAT 2010"
+    url: https://leon.bottou.org/papers/bottou-2010
+  - title: "Bottou, Curtis and Nocedal (2018), Optimization Methods for Large-Scale Machine Learning, SIAM Review 60(2), 223–311"
+    url: https://epubs.siam.org/doi/10.1137/16M1080173
+  - title: "Goodfellow, Bengio and Courville (2016), Deep Learning, MIT Press, chapter 8: Optimization for Training Deep Models"
+    url: https://www.deeplearningbook.org/contents/optimization.html
+  - title: "Kingma and Ba (2014 preprint), Adam: A Method for Stochastic Optimization, arXiv:1412.6980"
+    url: https://arxiv.org/abs/1412.6980
