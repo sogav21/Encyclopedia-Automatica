@@ -22,8 +22,9 @@ function depthFor(b, speed) {
   return Math.floor((BASE_LOG + speed) / Math.log10(b) + 1e-9);
 }
 function fmtSpeed(speed) {
-  const x = Number(Math.pow(10, speed).toPrecision(2)); // two significant figures
-  return '×' + x.toLocaleString('en-US');
+  const exact = Math.pow(10, speed);
+  const x = Number(exact.toPrecision(2));
+  return (x === exact ? '×' : '≈ ×') + x.toLocaleString('en-US');
 }
 
 // Left chart: log10 of the work needed against search depth.
@@ -48,7 +49,7 @@ function frame(box) {
   ctx.strokeRect(box.x, box.y, box.w, box.h);
 }
 
-function draw() {
+function draw(updateReadout = false) {
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = '#fffdf8';
   ctx.fillRect(0, 0, W, H);
@@ -56,6 +57,7 @@ function draw() {
   const b = s.b, lb = Math.log10(b);
   const dNow = depthFor(b, s.speed), dBase = depthFor(b, 0);
   const budget = BASE_LOG + s.speed;
+  const speed = fmtSpeed(s.speed);
 
   text('Work needed to search d steps deep', A.x, 24, '600 14px system-ui, sans-serif', INK);
   text(`${b} options at each step: ${b}^d sequences`, A.x, 42, '12px system-ui, sans-serif', MUTED);
@@ -109,7 +111,7 @@ function draw() {
   ctx.lineTo(A.x + A.w, ay(budget));
   ctx.stroke();
   text('1× machine', A.x + A.w - 4, ay(BASE_LOG) + 14, '11px system-ui, sans-serif', MUTED, 'right');
-  text(`${fmtSpeed(s.speed)} machine`, A.x + A.w - 4, ay(budget) - 6, '600 11px system-ui, sans-serif', TEAL, 'right');
+  text(`${speed} machine`, A.x + A.w - 4, ay(budget) - 6, '600 11px system-ui, sans-serif', TEAL, 'right');
 
   // Where each machine runs out of time: square for the baseline, circle for the faster machine.
   ctx.fillStyle = MUTED;
@@ -172,10 +174,14 @@ function draw() {
 
   // ---- Readout ----
   const gained = dNow - dBase;
-  const verdict = gained === 0 ? `At ${fmtSpeed(s.speed)}: depth ${dNow}, the same as the 1× machine.` : `At ${fmtSpeed(s.speed)}: depth ${dNow} instead of ${dBase}, only ${gained} more step${gained === 1 ? '' : 's'}.`;
+  const verdict = gained === 0 ? `At ${speed}: depth ${dNow}, the same as the 1× machine.` : `At ${speed}: depth ${dNow} instead of ${dBase}, only ${gained} more step${gained === 1 ? '' : 's'}.`;
   text(verdict, W / 2, H - 22, '600 14px system-ui, sans-serif', INK, 'center');
   text('Toy model: the 1× machine can examine 10^6 sequences. Every ×10 buys only 1/log10(' + b + ') = ' + (1 / lb).toFixed(2) + ' extra steps.', W / 2, H - 6, '11px system-ui, sans-serif', MUTED, 'center');
-  readout.value = `Speed ${fmtSpeed(s.speed)}; search depth ${dNow} (was ${dBase}); ${gained} extra steps`;
+  if (updateReadout) {
+    const summary = `Speed ${speed}; search depth ${dNow} (was ${dBase}); ${gained} extra steps`;
+    if (sOut.value !== speed) sOut.value = speed;
+    if (readout.value !== summary) readout.value = summary;
+  }
 }
 
 // ---- Controls ----
@@ -198,28 +204,32 @@ sIn.setAttribute('aria-label', 'Speed-up of the computer, as a power of ten');
 bIn.addEventListener('input', () => {
   s.b = Number(bIn.value);
   bOut.value = String(s.b);
-  draw();
+  draw(true);
 });
 sIn.addEventListener('input', () => {
   s.speed = Number(sIn.value);
   s.playing = false;
   playBtn.textContent = 'Play';
-  sOut.value = fmtSpeed(s.speed);
-  draw();
+  draw(true);
 });
 playBtn.addEventListener('click', () => {
   s.playing = !s.playing;
   playBtn.textContent = s.playing ? 'Pause' : 'Play';
+  if (!s.playing) draw(true);
 });
+
+const explanation = el('p', {}, 'Toy model: the 1× machine can examine 10^6 sequences. The charts compare the work needed with the depth each speed allows. Readouts update when you pause or change a control.');
+explanation.style.flexBasis = '100%';
+explanation.style.margin = '0';
+readout.style.flexBasis = '100%';
 
 controls.append(
   el('label', {}, 'Options per step ', bIn, ' ', bOut),
   el('label', {}, 'Computer speed-up ', sIn, ' ', sOut),
   playBtn,
+  readout,
+  explanation,
 );
-const hidden = el('span', { className: 'sr-only' }, readout);
-hidden.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);';
-controls.append(hidden);
 
 // ---- Animation: the computer gets faster, slowly, then starts over ----
 let last = 0;
@@ -231,10 +241,9 @@ function tick(t) {
     if (s.speed >= MAX_SPEED) { s.speed = MAX_SPEED; s.dir = -1; }
     if (s.speed <= 0) { s.speed = 0; s.dir = 1; }
     sIn.value = String(s.speed);
-    sOut.value = fmtSpeed(s.speed);
     draw();
   }
   requestAnimationFrame(tick);
 }
-draw();
+draw(true);
 requestAnimationFrame(tick);
