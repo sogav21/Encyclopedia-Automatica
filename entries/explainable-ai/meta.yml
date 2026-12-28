@@ -1,0 +1,13 @@
+title: Explainable AI
+summary: The study of how to explain a particular AI output or a broader pattern of behavior and check whether the explanation matches what the system does.
+hook: "in **explainable AI**, an image explanation can look plausible even after the underlying model's weights are randomized"
+kind: concept
+infobox:
+  field: Artificial intelligence
+tags: [artificial-intelligence, interpretability, model-evaluation]
+related: [expert-system, ai-alignment, overfitting]
+sources:
+  - title: 'Ribeiro et al. (2016), "Why Should I Trust You?": Explaining the Predictions of Any Classifier, KDD'
+    url: https://arxiv.org/abs/1602.04938
+  - title: "Adebayo et al. (2018), Sanity Checks for Saliency Maps, Advances in Neural Information Processing Systems"
+    url: https://papers.nips.cc/paper_files/paper/2018/file/294a8ed24b1ad22ec2e7efea049b8737-Paper.pdf
