@@ -1,0 +1,13 @@
+title: Emergent Abilities
+summary: Apparently abrupt gains in a model's measured ability as its scale increases, with the size and position of the jump sometimes depending on the scoring rule.
+hook: "a change in the pass mark can move the apparent threshold for **emergent abilities** even when the underlying scores stay the same"
+kind: concept
+infobox:
+  field: Language model evaluation
+tags: [language-models, evaluation, scaling]
+related: [large-language-model, cross-entropy, cross-validation]
+sources:
+  - title: "Wei et al. (2022), Emergent Abilities of Large Language Models, Transactions on Machine Learning Research"
+    url: https://arxiv.org/abs/2206.07682
+  - title: "Schaeffer, Miranda & Koyejo (2023), Are Emergent Abilities of Large Language Models a Mirage?, arXiv"
+    url: https://arxiv.org/abs/2304.15004
