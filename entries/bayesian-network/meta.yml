@@ -1,0 +1,15 @@
+title: Bayesian Network
+summary: A Bayesian network uses a directed acyclic graph and local probability distributions to specify a joint distribution.
+hook: "observing the common effect of two independent variables in a **Bayesian network** can make them dependent"
+kind: concept
+infobox:
+  field: Probabilistic modeling
+tags: [probability]
+related: [hidden-markov-model, graph-neural-network, expert-system]
+sources:
+  - title: "Pearl (1987), Distributed Revision of Composite Beliefs, Artificial Intelligence"
+    url: https://ftp.cs.ucla.edu/pub/stat_ser/r64-ai-reprint.pdf#page=4
+  - title: "Koller and Friedman (2009), Probabilistic Graphical Models: Principles and Techniques, MIT Press"
+    url: https://mitpress.mit.edu/9780262013192/probabilistic-graphical-models/
+  - title: "Bareinboim, Correa, Ibeling and Icard, On Pearl's Hierarchy and the Foundations of Causal Inference, Chapter 27"
+    url: https://ftp.cs.ucla.edu/pub/stat_ser/bareinboim-etal-ch27-acm-2021.pdf#page=1
