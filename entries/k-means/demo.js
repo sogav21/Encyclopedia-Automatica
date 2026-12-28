@@ -28,6 +28,7 @@ function rings() {
 }
 function restart() {
   const pool = [...s.points];
+  if (!pool.length) s.running = false;
   s.centres = [];
   for (let i = 0; i < s.k && pool.length; i++) {
     const p = pool.splice(Math.floor(rand() * pool.length), 1)[0];
@@ -41,7 +42,8 @@ function restart() {
 }
 
 function step() {
-  if (s.done || !s.centres.length) return;
+  if (s.done || !s.points.length) return;
+  if (s.centres.length < Math.min(s.k, s.points.length)) restart();
   if (s.phase === 'assign') {
     let changed = false;
     for (const p of s.points) {
@@ -128,7 +130,7 @@ const button = (label, fn) => {
 const k = el('input', { type: 'range', min: '1', max: '8', step: '1', value: '3' });
 const kOut = el('output', { value: '3' });
 k.addEventListener('input', () => { s.k = Number(k.value); kOut.value = k.value; restart(); });
-const runBtn = button('Run', () => { s.running = !s.running; });
+const runBtn = button('Run', () => { if (!s.done && s.points.length) s.running = !s.running; });
 const out = { iter: el('output'), inertia: el('output') };
 controls.append(
   el('label', {}, 'k ', k, kOut),
