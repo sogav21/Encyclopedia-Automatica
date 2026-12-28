@@ -1,0 +1,17 @@
+title: Context Window
+summary: A context window is a language model's token capacity for the sequence it is processing.
+hook: "part of a **context window** can be empty even when a model has reached its separate answer-length limit"
+kind: concept
+infobox:
+  field: Language models
+tags: [machine-learning]
+related: [large-language-model, byte-pair-encoding, attention-mechanism]
+sources:
+  - title: Anthropic Claude Platform Docs, Context windows
+    url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+  - title: Google Gemini API, Models
+    url: https://aistudio.google.com/api-reference/models
+  - title: Hugging Face Transformers, Tokenization algorithms
+    url: https://huggingface.co/docs/transformers/main/en/tokenizer_summary
+  - title: "Liu et al. (2024), Lost in the Middle: How Language Models Use Long Contexts, TACL"
+    url: https://aclanthology.org/2024.tacl-1.9/
