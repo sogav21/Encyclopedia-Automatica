@@ -1,0 +1,16 @@
+title: Gradient Boosting
+summary: Gradient boosting builds a predictor by adding small models fitted to reduce the errors of the current prediction function.
+hook: "each new tree in a **gradient boosting** model learns a correction from the predictions made by the trees already fitted"
+kind: algorithm
+infobox:
+  task: Regression and classification
+  key_parameters: Learning rate, tree depth, number of rounds
+tags: [machine-learning, optimization]
+related: [gradient-descent, overfitting, sigmoid-function]
+sources:
+  - title: "Jerome H. Friedman (2001), Greedy Function Approximation: A Gradient Boosting Machine, The Annals of Statistics"
+    url: https://doi.org/10.1214/aos/1013203451
+  - title: scikit-learn User Guide, Gradient-boosted trees
+    url: https://scikit-learn.org/stable/modules/ensemble.html
+  - title: scikit-learn example, Early stopping in Gradient Boosting
+    url: https://scikit-learn.org/stable/auto_examples/ensemble/plot_gradient_boosting_early_stopping.html
