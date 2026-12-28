@@ -1,0 +1,22 @@
+title: Classification
+summary: Classification uses labelled examples to learn how to assign new observations to discrete categories.
+hook: "two models can have the same **classification** accuracy while finding different fractions of a rare class"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Predicting discrete labels from observations
+tags: [machine-learning]
+related: [cross-entropy, cross-validation, k-means]
+sources:
+  - title: scikit-learn User Guide, Multiclass and multioutput algorithms
+    url: https://scikit-learn.org/stable/modules/multiclass.html
+  - title: scikit-learn User Guide, Metrics and scoring
+    url: https://scikit-learn.org/stable/modules/model_evaluation.html
+  - title: scikit-learn User Guide, Tuning the decision threshold for class prediction
+    url: https://scikit-learn.org/stable/modules/classification_threshold.html
+  - title: "Google Machine Learning Crash Course, Classification: Accuracy, recall, precision, and related metrics"
+    url: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+  - title: scikit-learn User Guide, Getting Started
+    url: https://scikit-learn.org/stable/getting_started.html
+  - title: scikit-learn User Guide, Clustering
+    url: https://scikit-learn.org/stable/modules/clustering.html
