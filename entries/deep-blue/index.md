@@ -40,7 +40,7 @@ The project began with ChipTest, which Hsu helped build as a graduate student at
 
 In February 1996 in Philadelphia, the first Deep Blue, with 216 chips, won the opening game against Kasparov, the first game a reigning world champion had lost to a computer at regular time controls. Kasparov then won three games and drew two, taking the match 4–2. For the rematch the team more than doubled the number of chips and redesigned the evaluation, raising the number of features from about 6,400 to about 8,000.
 
-In 1997 Kasparov won game 1, Deep Blue game 2, and games 3 to 5 were drawn. On 11 May Kasparov resigned the sixth game after 19 moves. He later suggested that a human had helped the machine, pointing especially at game 2, where Deep Blue ignored a pawn Kasparov offered and played the positional moves 36.axb5 and 37.Be4, play he found too human. IBM said that people changed the program only between games, to fix bugs. It declined a rematch, dismantled Deep Blue, and released the machine's detailed logs only afterwards.
+In 1997 Kasparov won game 1, Deep Blue game 2, and games 3 to 5 were drawn. On 11 May Kasparov resigned the sixth game after 19 moves. Kasparov later suggested that a human had helped the machine, drawing particular attention to game 2. In that game, Deep Blue played 36.axb5 and then 37.Be4. Deep Blue team leader Chung-Jen Tan [denied that the computer received human help during the games](https://www.washingtonpost.com/archive/politics/1997/05/12/for-chess-world-a-deep-blue-sunday/d3ef8844-c1a0-41b7-a77a-180992113065/). IBM declined a rematch, dismantled Deep Blue, and released the machine's detailed logs only afterwards.
 
 ## What it showed, and what it didn't
 
