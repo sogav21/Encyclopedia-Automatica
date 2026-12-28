@@ -1,0 +1,17 @@
+title: Few-Shot Learning
+summary: Few-shot learning asks a system to perform a new task or recognize new classes with only a small number of task-specific examples.
+hook: "two-shot **few-shot learning** can mean two examples in a whole prompt or two for each class"
+kind: concept
+infobox:
+  field: Machine learning
+tags: [machine-learning]
+related: [large-language-model, overfitting, cross-validation]
+sources:
+  - title: "Brown et al. (2020), Language Models are Few-Shot Learners, NeurIPS"
+    url: https://arxiv.org/abs/2005.14165
+  - title: "Vinyals et al. (2016), Matching Networks for One Shot Learning, NeurIPS"
+    url: https://arxiv.org/abs/1606.04080
+  - title: "Snell, Swersky and Zemel (2017), Prototypical Networks for Few-shot Learning, NeurIPS"
+    url: https://papers.nips.cc/paper/2017/hash/cb8da6767461f2812ae4290eac7cbc42-Abstract.html
+  - title: "Finn, Abbeel and Levine (2017), Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks, ICML"
+    url: https://proceedings.mlr.press/v70/finn17a.html
