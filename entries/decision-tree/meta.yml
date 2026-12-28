@@ -1,0 +1,16 @@
+title: Decision Tree
+summary: A decision tree predicts a category or numerical value by following a sequence of feature tests from a root to a leaf.
+hook: "a **decision tree** can choose a different split when it weights its branches by the number of examples they contain"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Classification and regression
+tags: [machine-learning]
+related: [overfitting, cross-validation, expert-system]
+sources:
+  - title: scikit-learn User Guide, Decision Trees
+    url: https://scikit-learn.org/stable/modules/tree.html
+  - title: "Breiman, Friedman, Olshen and Stone (1984), Classification and Regression Trees, first edition"
+    url: https://www.routledge.com/Classification-and-Regression-Trees/Breiman-Friedman-Olshen-Stone/p/book/9780412048418
+  - title: "scikit-learn User Guide, Cross-validation: evaluating estimator performance"
+    url: https://scikit-learn.org/stable/modules/cross_validation.html
