@@ -1,0 +1,18 @@
+title: Contrastive Learning
+summary: Contrastive learning trains an encoder by comparing representations of examples chosen to match or differ.
+hook: "a collapsed representation can give perfect similarity scores to both a match and an alternative in **contrastive learning**"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Representation learning
+tags: [machine-learning]
+related: [autoencoder, data-augmentation, cross-validation]
+sources:
+  - title: "Chen et al. (2020), A Simple Framework for Contrastive Learning of Visual Representations, ICML"
+    url: https://proceedings.mlr.press/v119/chen20j.html
+  - title: "van den Oord, Li and Vinyals (2018), Representation Learning with Contrastive Predictive Coding, arXiv preprint"
+    url: https://arxiv.org/abs/1807.03748
+  - title: "Khosla et al. (2020), Supervised Contrastive Learning, NeurIPS"
+    url: https://arxiv.org/abs/2004.11362
+  - title: "Chuang et al. (2020), Debiased Contrastive Learning, NeurIPS"
+    url: https://arxiv.org/abs/2007.00224
