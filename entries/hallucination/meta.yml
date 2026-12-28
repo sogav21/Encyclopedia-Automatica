@@ -1,0 +1,15 @@
+title: Hallucination
+summary: A hallucination in model-generated text is a claim presented as fact that is false or unsupported by the evidence the task requires.
+hook: "a claim can count as a **hallucination** in a summary even if another source shows that the claim is true"
+kind: concept
+infobox:
+  field: Language model evaluation
+tags: [machine-learning, language-models]
+related: [large-language-model, beam-search, ai-alignment]
+sources:
+  - title: Maynez et al. (2020), On Faithfulness and Factuality in Abstractive Summarization, ACL
+    url: https://aclanthology.org/2020.acl-main.173/
+  - title: "Lin, Hilton and Evans (2022), TruthfulQA: Measuring How Models Mimic Human Falsehoods, ACL"
+    url: https://aclanthology.org/2022.acl-long.229/
+  - title: "Min et al. (2023), FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation, EMNLP"
+    url: https://aclanthology.org/2023.emnlp-main.741/
