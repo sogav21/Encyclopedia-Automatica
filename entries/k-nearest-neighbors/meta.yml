@@ -1,0 +1,19 @@
+title: K-Nearest Neighbors
+summary: K-nearest neighbors predicts a category or number for a new example using the known answers of its closest stored examples.
+hook: "a **k-nearest neighbors** prediction can flip from one category to another and back again as more neighbors are allowed to vote"
+kind: algorithm
+infobox:
+  task: Classification and regression
+  key_parameters: Number of neighbors k, distance measure, and neighbor weights
+  variants: Equal weights or larger weights for closer neighbors
+tags: [machine-learning, classification, regression, algorithms]
+related: [curse-of-dimensionality, cross-validation, overfitting]
+sources:
+  - title: "Cover and Hart (1967), Nearest Neighbor Pattern Classification, IEEE Transactions on Information Theory 13(1), 21–27"
+    url: https://isl.stanford.edu/~cover/papers/transIT/0021cove.pdf
+  - title: "scikit-learn User Guide, Nearest Neighbors"
+    url: https://scikit-learn.org/stable/modules/neighbors.html
+  - title: "scikit-learn, Importance of Feature Scaling"
+    url: https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html
+  - title: "University of Toronto CSC 311 (Fall 2024), Introduction and Nearest Neighbors, lecture 1"
+    url: https://www.cs.toronto.edu/~rahulgk/courses/csc311_f24/lectures/lec01.pdf
