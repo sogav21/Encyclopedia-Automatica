@@ -130,7 +130,7 @@ function stepOne() {
       s.running = false;
       runBtn.textContent = 'Run';
       runBtn.disabled = true;
-      announce(settledText());
+      announce(settledText(), 'Final energy E');
     } else newSweep();
   }
 }
@@ -349,8 +349,11 @@ extraIn.addEventListener('input', () => {
 const status = el('output', { className: 'status' });
 status.setAttribute('aria-live', 'polite');
 status.style.display = 'block';
-function announce(text) {
-  status.textContent = text;
+function announce(text, latestEnergyLabel) {
+  const tr = s.trace;
+  const initialEnergy = `Initial energy E: ${tr[0].toFixed(1)}.`;
+  const latestEnergy = latestEnergyLabel ? ` ${latestEnergyLabel}: ${tr[tr.length - 1].toFixed(1)}.` : '';
+  status.textContent = `${text} ${initialEnergy}${latestEnergy}`;
 }
 
 el('p', { textContent: 'Click a cell to flip it by hand. Random patterns can be stored up to a load of about 0.14; these four drawings resemble each other, so adding random memories makes them unreliable from about 0.1.' });
@@ -368,7 +371,7 @@ canvas.addEventListener('pointerdown', (ev) => {
   s.trace.push(energy());
   newSweep();
   runBtn.disabled = false;
-  announce(`You flipped the cell in row ${cy + 1}, column ${cx + 1}, which can raise the energy. ${s.running ? 'The network will now respond.' : 'Press Run to let the network respond.'}`);
+  announce(`You flipped the cell in row ${cy + 1}, column ${cx + 1}, which can raise the energy. ${s.running ? 'The network will now respond.' : 'Press Run to let the network respond.'}`, 'Energy E after flip');
 });
 
 // ---------- loop ----------
