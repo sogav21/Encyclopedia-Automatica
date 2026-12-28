@@ -1,0 +1,18 @@
+title: Dropout
+summary: Dropout randomly zeroes selected activations during neural network training to reduce dependence on particular combinations of units.
+hook: "with inverted **dropout**, a training activation can become larger when it survives and still keep the same expected value"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Regularizing neural networks
+tags: [machine-learning, deep-learning, training]
+related: [overfitting, alexnet, batch-normalization]
+sources:
+  - title: "Hinton et al. (2012), Improving neural networks by preventing co-adaptation of feature detectors, arXiv"
+    url: https://arxiv.org/abs/1207.0580
+  - title: "Srivastava et al. (2014), Dropout: A Simple Way to Prevent Neural Networks from Overfitting, Journal of Machine Learning Research"
+    url: https://jmlr.org/papers/v15/srivastava14a.html
+  - title: "PyTorch 2.16 API reference, torch.nn.Dropout"
+    url: https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html
+  - title: "Krizhevsky, Sutskever and Hinton (2012), ImageNet Classification with Deep Convolutional Neural Networks, NeurIPS"
+    url: https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
