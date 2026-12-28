@@ -14,3 +14,9 @@ sources:
     url: https://arxiv.org/abs/1409.0473
   - title: "Vaswani et al. (2017), Attention Is All You Need"
     url: https://arxiv.org/abs/1706.03762
+  - title: "Tay et al. (2020), Efficient Transformers: A Survey, arXiv preprint"
+    url: https://arxiv.org/abs/2009.06732
+  - title: "Jain and Wallace (2019), Attention is not Explanation, NAACL-HLT"
+    url: https://aclanthology.org/N19-1357/
+  - title: "Wiegreffe and Pinter (2019), Attention is not not Explanation, EMNLP-IJCNLP"
+    url: https://aclanthology.org/D19-1002/

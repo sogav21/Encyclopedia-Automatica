@@ -20,7 +20,7 @@ To update one word, attention compares its query with every key using a dot prod
 Attention(Q, K, V) = softmax(Q Kᵀ / √d) V
 ```
 
-The division by `√d` (the square root of the vector size) keeps the scores from growing so large that the softmax picks a single word and ignores the rest.
+Here `d` is the number of components in each query and key. Dividing the dot products by `√d` makes the softmax less likely to saturate, a regime where its output changes very little as the scores change. When the softmax saturates, its gradients with respect to the scores become very small.
 
 ## Attention is all you need
 
@@ -30,4 +30,6 @@ Nearly every [large language model](entry:large-language-model) today is a stack
 
 ## Limits
 
-Standard attention compares every word with every other word, so its cost grows with the square of the sequence length. A great deal of research goes into making long contexts cheaper. The attention weights are also tempting to read as an explanation of what a model "thinks", but researchers disagree about how far they can be trusted for that.
+Standard self-attention compares every word with every other word, so the work grows with the square of the sequence length at a fixed vector size. Tay and colleagues survey ways to reduce this cost, such as restricting which pairs are compared or approximating full attention.
+
+In some of their recurrent text models, Jain and Wallace found that very different attention weights could produce nearly the same prediction. Wiegreffe and Pinter argued that this test alone was insufficient and proposed other tests that account for the rest of the model. How informative the weights are depends on what an explanation is meant to show and how it is tested.
