@@ -228,7 +228,7 @@ function draw() {
   ctx.fillText('0.5', LEFT - 4, midY + 4);
   ctx.fillText('0', LEFT - 4, BAR_BOT + 4);
 
-  let disagree = 0;
+  const disagree = [];
   for (let t = 0; t < DAYS; t++) {
     const x = colX(t);
     const p = r.pHot[t];
@@ -242,7 +242,7 @@ function draw() {
     // A day whose chance is 50/50 (up to rounding) is a tie, not a disagreement.
     const postBest = p >= 0.5 ? 0 : 1;
     if (Math.abs(p - 0.5) > 1e-9 && postBest !== r.path[t]) {
-      disagree++;
+      disagree.push(t + 1);
       ctx.fillStyle = C.gold;
       ctx.font = '600 16px system-ui, sans-serif';
       ctx.fillText('≠', x, COLD_Y + 32);
@@ -251,18 +251,26 @@ function draw() {
 
   // Summary lines.
   const share = (100 * r.bestProb) / r.total;
-  let line2 = disagree
-    ? `≠ : best path differs from that day's likelier state (${disagree} day${disagree > 1 ? 's' : ''}).`
+  let line2 = disagree.length
+    ? `≠ : best path differs from that day's likelier state (${disagree.length} day${disagree.length > 1 ? 's' : ''}).`
     : 'Best path agrees with each day\'s likelier state.';
+  let matchSummary = '';
   if (s.truth && s.showTruth) {
     const right = s.truth.filter((q, t) => q === r.path[t]).length;
-    line2 += `   Matches the true weather on ${right} of ${DAYS} days.`;
+    matchSummary = ` Matches the true weather on ${right} of ${DAYS} days.`;
+    line2 += `  ${matchSummary}`;
   }
   ctx.fillStyle = C.ink;
   ctx.font = '13px system-ui, sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(`P(diary) = ${r.total.toExponential(2)}.  The single best weather path accounts for ${share.toFixed(1)}% of that.`, 12, H - 30);
+  const diarySummary = `P(diary) = ${r.total.toExponential(2)}. The single best weather path accounts for ${share.toFixed(1)}% of that.`;
+  ctx.fillText(diarySummary, 12, H - 30);
   ctx.fillText(line2, 12, H - 10);
+  const disagreements = disagree.length
+    ? `Best path differs from the per-day likelier state on day${disagree.length > 1 ? 's' : ''} ${disagree.join(', ')}.`
+    : 'Best path has no per-day disagreements.';
+  const summary = `${diarySummary} ${disagreements}${matchSummary}`;
+  if (summaryOut.value !== summary) summaryOut.value = summary;
 
   pathOut.value = r.path.map(letter).join(' ');
   const f = s.focus;
@@ -271,6 +279,8 @@ function draw() {
 }
 
 function update() {
+  truthIn.disabled = !s.truth;
+  truthCaption.textContent = s.truth ? 'Show true weather' : 'Show true weather (sample a diary first)';
   infer();
   draw();
 }
@@ -296,9 +306,10 @@ persistIn.addEventListener('input', () => {
   update();
 });
 
-const truthLabel = el('label', {}, ' Show true weather');
+const truthLabel = el('label');
+const truthCaption = el('span');
 const truthIn = el('input', { type: 'checkbox', checked: true });
-truthLabel.prepend(truthIn);
+truthLabel.append(truthIn, truthCaption);
 truthIn.addEventListener('change', () => { s.showTruth = truthIn.checked; draw(); });
 
 const pathLabel = el('label', {}, 'Most likely weather: ');
@@ -311,7 +322,12 @@ const dayOut = el('output');
 dayOut.setAttribute('aria-live', 'polite');
 dayLabel.append(dayOut);
 
-controls.append(sampleBtn, persistLabel, truthLabel, pathLabel, dayLabel);
+const summaryOut = el('output');
+summaryOut.setAttribute('aria-label', 'Diary summary');
+summaryOut.setAttribute('aria-live', 'polite');
+summaryOut.style.flexBasis = '100%';
+
+controls.append(sampleBtn, persistLabel, truthLabel, pathLabel, dayLabel, summaryOut);
 
 // Clicking (or pressing 1, 2, 3 on the focused day) edits the diary.
 function setDay(t, n) {
