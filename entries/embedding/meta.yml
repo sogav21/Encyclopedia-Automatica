@@ -1,0 +1,18 @@
+title: Embedding
+summary: An embedding represents an item as a vector that a model can use or compare with others in the same space.
+hook: "doubling the length of an **embedding** vector without turning it leaves its cosine similarity unchanged"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Token representations and sentence comparison
+tags: [machine-learning, natural-language-processing]
+related: [byte-pair-encoding, attention-mechanism, large-language-model]
+sources:
+  - title: "Bengio et al. (2003), A Neural Probabilistic Language Model, Journal of Machine Learning Research"
+    url: https://www.jmlr.org/papers/v3/bengio03a.html
+  - title: "Peters et al. (2018), Deep Contextualized Word Representations, NAACL-HLT"
+    url: https://aclanthology.org/N18-1202/
+  - title: "Reimers and Gurevych (2019), Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks, EMNLP-IJCNLP"
+    url: https://aclanthology.org/D19-1410/
+  - title: scikit-learn API reference, cosine_similarity
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html
