@@ -1,0 +1,16 @@
+title: Generative adversarial network
+summary: A pair of models trained together, with a generator making samples and a discriminator learning to distinguish those samples from examples in the data.
+hook: "when the generator in a **generative adversarial network** matches the data distribution, an ideal judge with equally likely sources assigns each source a 50% probability"
+kind: concept
+infobox:
+  field: Machine learning
+  also_known_as: GAN
+  introduced_by: "Ian Goodfellow and colleagues"
+  year: 2014
+tags: [machine-learning, generative-models, neural-networks]
+related: [cross-entropy, autoencoder, gradient-descent]
+sources:
+  - title: "Goodfellow et al. (2014), Generative Adversarial Nets, Advances in Neural Information Processing Systems"
+    url: https://proceedings.neurips.cc/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html
+  - title: "Goodfellow (2016), NIPS 2016 Tutorial: Generative Adversarial Networks, author report"
+    url: https://arxiv.org/abs/1701.00160
