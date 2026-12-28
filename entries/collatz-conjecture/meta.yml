@@ -8,7 +8,7 @@ infobox:
   posed_by: "Lothar Collatz"
   year: 1937
   status: "open"
-  evidence: "Checked by computer up to about 2.95 × 10²⁰"
+  evidence: "Computer verification reported by Barina (2025) for all positive integers below 2⁷¹ by 15 January 2025"
   status_note: "Almost all starting numbers reach almost bounded values (Terence Tao, 2019)"
 tags: [mathematics, number-theory, unsolved-problems, dynamical-systems]
 related: [busy-beaver, langtons-ant, halting-problem, dynamical-system]
@@ -17,6 +17,10 @@ sources:
     url: https://bookstore.ams.org/MBK/78
   - title: "Tao (2022), Almost all orbits of the Collatz map attain almost bounded values, Forum of Mathematics, Pi"
     url: https://doi.org/10.1017/fmp.2022.8
+  - title: "Barina (2025), Improved verification limit for the convergence of the Collatz conjecture, The Journal of Supercomputing 81, 810"
+    url: https://d-nb.info/1370796994/34#page=12
+  - title: "Hercher (2023), There are no Collatz m-Cycles with m ≤ 91, Journal of Integer Sequences 26, Article 23.3.5"
+    url: https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html
 demo:
   title: Follow a number home
   description: Pick a starting number and watch its path bounce up and down before falling to 1. On the right, the number of steps for every start up to 10,000.

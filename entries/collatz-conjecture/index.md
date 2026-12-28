@@ -12,8 +12,8 @@ A rough heuristic: half of all numbers are even and get halved; the odd ones get
 
 ## What is known
 
-- Every starting number up to about 2.95 × 10²⁰ has been checked by computer, and all of them reach 1.
-- Any cycle other than 1 → 4 → 2 → 1 would have to be extremely long, with many billions of steps.
+- Barina (2025) reported that by 15 January 2025, computer verification had confirmed that all positive integers below 2⁷¹ reach 1.
+- Hercher (2023, §1) reports that any cycle other than 1 → 4 → 2 → 1 must contain more than 72 billion odd terms.
 - In 2019, Terence Tao proved that *almost all* starting numbers (in a precise, density-based sense) eventually reach values that are almost bounded. It is one of the strongest results so far, and still falls short of the full conjecture.
 - John Conway showed in 1972 that a natural generalisation of the problem is undecidable: no algorithm can settle every question of that kind. This doesn't mean the original conjecture is undecidable, but it hints at why it resists ordinary methods, and connects it to the [halting problem](entry:halting-problem) and the [busy beaver](entry:busy-beaver).
 
