@@ -4,6 +4,9 @@ const canvas = document.getElementById('demo');
 const ctx = canvas.getContext('2d');
 const controls = document.getElementById('controls');
 const W = canvas.width, H = canvas.height;
+const HISTORY_ROWS = 110, ROW_TOP = 24, ROW_HEIGHT = 3;
+const densityImage = ctx.createImageData(W, HISTORY_ROWS * ROW_HEIGHT);
+const SPEEDS = [1, 10, 100, 1000, 10000, 100000, 250000, 1000000];
 
 const MACHINES = {
   2: { rules: '1RB1LB_1LA1RZ', steps: 6, ones: 4 },
@@ -25,9 +28,8 @@ function load(n) {
   s.pos = OFF; s.state = 0; s.steps = 0; s.ones = 0; s.lo = OFF; s.hi = OFF; s.halted = false; s.running = false;
   s.rows = [];
   snapshot();
-  s.speed = n === 5 ? 250000 : n === 4 ? 1 : 1;
-  speed.value = String(Math.round(Math.log10(s.speed)));
-  speedOut.value = `${s.speed.toLocaleString('en')}/frame`;
+  speed.value = String(SPEEDS.indexOf(n === 5 ? 250000 : 1));
+  updateSpeed();
 }
 
 function stepMany(k) {
@@ -48,8 +50,44 @@ function stepMany(k) {
 }
 
 function snapshot() {
-  s.rows.push({ lo: s.lo, hi: s.hi, cells: s.tape.slice(s.lo, s.hi + 1), pos: s.pos, state: s.state });
-  if (s.rows.length > 110) s.rows.shift();
+  const cells = s.tape.slice(s.lo, s.hi + 1);
+  const totals = new Uint16Array(cells.length + 1);
+  for (let i = 0; i < cells.length; i++) totals[i + 1] = totals[i] + cells[i];
+  s.rows.push({ lo: s.lo, cells, totals, pos: s.pos, state: s.state });
+  if (s.rows.length > HISTORY_ROWS) s.rows.shift();
+}
+
+function drawDensity(x, cell) {
+  const first = Math.floor(x(s.lo + 0.5));
+  const width = Math.floor(x(s.hi + 0.5)) - first + 1;
+  const edges = new Int32Array(width + 1);
+  const origin = x(s.lo);
+  for (let column = 0; column <= width; column++) {
+    const pixel = first + column;
+    let edge = s.lo + Math.ceil((pixel - origin) / cell - 0.5);
+    while (x(edge + 0.5) < pixel) edge++;
+    while (x(edge - 0.5) >= pixel) edge--;
+    edges[column] = edge;
+  }
+  const { data } = densityImage;
+  const stride = W * 4;
+  for (let i = 0; i < s.rows.length; i++) {
+    const { lo, cells, totals } = s.rows[i];
+    const start = i * ROW_HEIGHT * stride + first * 4;
+    let offset = start;
+    for (let column = 0; column < width; column++) {
+      const left = Math.max(0, Math.min(cells.length, edges[column] - lo));
+      const right = Math.max(0, Math.min(cells.length, edges[column + 1] - lo));
+      const ones = totals[right] - totals[left];
+      const gray = 255 - Math.round(226 * ones / (edges[column + 1] - edges[column]));
+      data[offset++] = gray;
+      data[offset++] = ones ? gray : 253;
+      data[offset++] = ones ? gray : 248;
+      data[offset++] = 255;
+    }
+    for (let row = 1; row < ROW_HEIGHT; row++) data.copyWithin(start + row * stride, start, offset);
+  }
+  ctx.putImageData(densityImage, 0, ROW_TOP, first, 0, width, s.rows.length * ROW_HEIGHT);
 }
 
 function draw() {
@@ -61,14 +99,20 @@ function draw() {
   const x = (p) => left + (p - s.lo + 4) * cell;
 
   // Space-time diagram: each row is the tape after a step (or a batch of steps).
-  const rowH = 3;
+  const dense = cell < 1;
+  if (dense) drawDensity(x, cell);
   s.rows.forEach((r, i) => {
-    const y = 24 + i * rowH;
-    ctx.fillStyle = '#1d1b17';
-    for (let j = 0; j < r.cells.length; j++) if (r.cells[j]) ctx.fillRect(x(r.lo + j), y, Math.max(1, cell), rowH);
+    const y = ROW_TOP + i * ROW_HEIGHT;
+    if (!dense) {
+      ctx.fillStyle = '#1d1b17';
+      for (let j = 0; j < r.cells.length; j++) {
+        if (r.cells[j]) ctx.fillRect(x(r.lo + j), y, cell, ROW_HEIGHT);
+      }
+    }
     if (r.state >= 0) {
       ctx.fillStyle = STATE_COLOURS[r.state];
-      ctx.fillRect(x(r.pos), y, Math.max(2, cell), rowH);
+      const head = dense ? Math.floor(x(r.pos + 0.5)) : x(r.pos);
+      ctx.fillRect(head, y, Math.max(2, cell), ROW_HEIGHT);
     }
   });
 
@@ -107,31 +151,54 @@ const button = (label, fn) => {
   b.addEventListener('click', fn);
   return b;
 };
-const runBtn = button('Run', () => { if (!s.halted) s.running = !s.running; });
-const speed = el('input', { type: 'range', min: '0', max: '6', step: '1', value: '0' });
-const speedOut = el('output');
-speed.addEventListener('input', () => {
-  s.speed = 10 ** Number(speed.value);
-  speedOut.value = `${s.speed.toLocaleString('en')}/frame`;
+const runBtn = button('Run', () => {
+  if (s.halted) return;
+  setRunning(!s.running);
+  draw();
 });
+const speed = el('input', { type: 'range', min: '0', max: String(SPEEDS.length - 1), step: '1', value: '0' });
+const speedOut = el('output');
+function updateSpeed() {
+  s.speed = SPEEDS[Number(speed.value)];
+  speedOut.value = `${s.speed.toLocaleString('en')}/frame`;
+  speed.setAttribute('aria-valuetext', speedOut.value);
+}
+speed.addEventListener('input', updateSpeed);
 controls.append(
-  ...[2, 3, 4, 5].map((n) => button(`${n} states`, () => load(n))),
+  ...[2, 3, 4, 5].map((n) => button(`${n} states`, () => {
+    setRunning(false);
+    load(n);
+    draw();
+  })),
   runBtn,
-  button('Step', () => { s.running = false; stepMany(1); snapshot(); }),
+  button('Step', () => {
+    setRunning(false);
+    stepMany(1);
+    snapshot();
+    draw();
+  }),
   el('label', {}, 'Speed ', speed, speedOut),
 );
 
-load(4);
-s.running = true;
 let last = 0;
+let frameId;
+function setRunning(running) {
+  s.running = running;
+  if (running) frameId = requestAnimationFrame(frame);
+  else cancelAnimationFrame(frameId);
+}
+
 function frame(t) {
   const slow = s.speed === 1;
-  if (s.running && (!slow || t - last > 70)) {
+  if (!slow || t - last > 70) {
     stepMany(s.speed);
     snapshot();
     last = t;
+    draw();
   }
-  draw();
-  requestAnimationFrame(frame);
+  if (s.running) frameId = requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+
+load(4);
+setRunning(true);
+draw();
