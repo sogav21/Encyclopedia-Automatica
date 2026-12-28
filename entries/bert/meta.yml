@@ -1,0 +1,16 @@
+title: BERT
+summary: A Transformer encoder that learns from both sides of selected tokens and can be adapted to language tasks such as classification and answer extraction.
+hook: "the original **BERT** training sometimes asks the model to predict a selected token without hiding it"
+kind: system
+infobox:
+  created_by: "Jacob Devlin, Ming-Wei Chang, Kenton Lee and Kristina Toutanova"
+  year: "2019 (NAACL publication)"
+  rules: "A bidirectional Transformer encoder pretrained on selected tokens and text span pairs"
+  behaviour: "Adapts to tasks such as classification or answer extraction with task-specific output layers"
+tags: [natural-language-processing, machine-learning, transformers]
+related: [attention-mechanism, activation-function, large-language-model]
+sources:
+  - title: "Devlin et al. (2019), BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding, NAACL-HLT"
+    url: https://aclanthology.org/N19-1423/
+  - title: "Vaswani et al. (2017), Attention Is All You Need, Advances in Neural Information Processing Systems"
+    url: https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
