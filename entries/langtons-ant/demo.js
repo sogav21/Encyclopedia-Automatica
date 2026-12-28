@@ -48,7 +48,7 @@ function step(k) {
     s.steps++;
     if (s.x < 0 || s.y < 0 || s.x >= GW || s.y >= GH) {
       s.running = false;
-      s.stopped = 'The ant walked off the edge of the grid.';
+      s.stopped = 'The ant left the grid. Use Restart.';
       s.x = Math.max(0, Math.min(GW - 1, s.x));
       s.y = Math.max(0, Math.min(GH - 1, s.y));
       return;
@@ -81,6 +81,8 @@ function draw() {
     ctx.fillText(s.stopped, 12, H - 14);
   }
   runBtn.textContent = s.running ? 'Pause' : 'Run';
+  runBtn.disabled = Boolean(s.stopped);
+  runBtn.style.opacity = s.stopped ? '0.55' : '';
 }
 
 function el(tag, props = {}, ...kids) {
