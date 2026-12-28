@@ -1,0 +1,16 @@
+title: Fine-Tuning
+summary: Fine-tuning adapts an already trained model by updating trainable parameters for a new task or domain.
+hook: "a model can improve on new training examples during **fine-tuning** while losing performance on an earlier task"
+kind: concept
+infobox:
+  field: Machine learning
+  used_in: Transfer learning
+tags: [machine-learning]
+related: [gradient-descent, overfitting, large-language-model]
+sources:
+  - title: "Howard and Ruder (2018), Universal Language Model Fine-tuning for Text Classification, ACL"
+    url: https://aclanthology.org/P18-1031/
+  - title: "Brown et al. (2020), Language Models are Few-Shot Learners, NeurIPS"
+    url: https://papers.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html
+  - title: "Ouyang et al. (2022), Training language models to follow instructions with human feedback, NeurIPS"
+    url: https://papers.nips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html
