@@ -1,0 +1,19 @@
+title: Hyperparameter
+summary: A hyperparameter is a setting that controls how a model is built or trained, such as a tree’s maximum depth or a rule for changing the learning rate.
+hook: "a **hyperparameter** setting can win one validation fold and still lose when the scores are averaged"
+kind: concept
+infobox:
+  field: Machine learning
+  key_results: Settings can be chosen by validation scores before the final test
+  used_in: Model configuration and training
+tags: [machine-learning, model-selection, validation, training]
+related: [cross-validation, overfitting, gradient-descent, genetic-algorithm]
+sources:
+  - title: "Goodfellow, Bengio and Courville (2016), Deep Learning, MIT Press, section 5.3: Hyperparameters and Validation Sets"
+    url: https://www.deeplearningbook.org/contents/ml.html
+  - title: "Goodfellow, Bengio and Courville (2016), Deep Learning, MIT Press, chapter 8: Optimization for Training Deep Models"
+    url: https://www.deeplearningbook.org/contents/optimization.html
+  - title: "scikit-learn User Guide, Tuning the hyper-parameters of an estimator"
+    url: https://scikit-learn.org/stable/modules/grid_search.html
+  - title: "Bergstra and Bengio (2012), Random Search for Hyper-Parameter Optimization, Journal of Machine Learning Research 13, 281–305"
+    url: https://www.jmlr.org/papers/v13/bergstra12a.html
