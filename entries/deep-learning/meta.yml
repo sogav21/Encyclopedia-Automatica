@@ -1,0 +1,17 @@
+title: Deep Learning
+summary: Deep learning uses models that learn successive representations of their inputs through layers of computation.
+hook: "nonlinear layers let **deep learning** models represent shapes that an affine rule cannot reproduce"
+kind: concept
+infobox:
+  field: Machine learning
+tags: [machine-learning]
+related: [activation-function, backpropagation, overfitting]
+sources:
+  - title: "Goodfellow, Bengio and Courville (2016), Deep Learning, Chapter 1: Introduction"
+    url: https://www.deeplearningbook.org/contents/intro.html
+  - title: "Goodfellow, Bengio and Courville (2016), Deep Learning, Chapter 6: Deep Feedforward Networks"
+    url: https://www.deeplearningbook.org/contents/mlp.html
+  - title: "Goodfellow, Bengio and Courville (2016), Deep Learning, Chapter 5: Machine Learning Basics"
+    url: https://www.deeplearningbook.org/contents/ml.html
+  - title: "LeCun, Bengio and Hinton (2015), Deep learning, Nature"
+    url: https://www.cs.toronto.edu/~hinton/absps/NatureDeepReview.pdf
